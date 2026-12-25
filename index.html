@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор</title>
+  <script>
+    // применяем тему до отрисовки, чтобы не было вспышки
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('calc.theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc" id="calc">
+    <div class="bar">
+      <button id="histBtn" class="chip" aria-expanded="false" aria-controls="history">История</button>
+      <button id="themeBtn" class="chip icon" aria-label="Переключить тему"></button>
+    </div>
+
+    <section class="screen" aria-live="polite">
+      <div class="top" id="top"></div>
+      <div class="main" id="main">0</div>
+    </section>
+
+    <div class="keys" id="keys">
+      <button data-k="C" class="fn">AC</button>
+      <button data-k="±" class="fn">±</button>
+      <button data-k="%" class="fn">%</button>
+      <button data-k="/" class="op">÷</button>
+
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="*" class="op">×</button>
+
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="-" class="op">−</button>
+
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="+" class="op">+</button>
+
+      <button data-k="⌫" class="fn" aria-label="Стереть">⌫</button>
+      <button data-k="0">0</button><button data-k=".">,</button>
+      <button data-k="=" class="eq">=</button>
+    </div>
+
+    <aside class="history" id="history" hidden>
+      <div class="h-head">
+        <b>История</b>
+        <button id="clearHist" class="chip">Очистить</button>
+      </div>
+      <ul id="histList"></ul>
+      <p id="histEmpty" class="h-empty">Здесь появятся ваши вычисления.</p>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
